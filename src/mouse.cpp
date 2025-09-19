@@ -31,6 +31,7 @@ glm::vec2 slop::Mouse::getMousePos() {
 }
 
 void slop::Mouse::setCursor( int cursor ) {
+    cursor = XC_left_ptr;
     if ( currentCursor == cursor ) {
         return;
     }
@@ -43,8 +44,8 @@ void slop::Mouse::setCursor( int cursor ) {
 
 slop::Mouse::Mouse(X11* x11, int nodecorations, Window ignoreWindow ) {
     this->x11 = x11;
-    currentCursor = XC_cross;
-    xcursor = XCreateFontCursor( x11->display, XC_cross );
+    currentCursor = XC_left_ptr;
+    xcursor = XCreateFontCursor( x11->display, XC_left_ptr );
     hoverWindow = None;
     int err = XGrabPointer( x11->display, x11->root, True,
                             PointerMotionMask | ButtonPressMask | ButtonReleaseMask | EnterWindowMask,
